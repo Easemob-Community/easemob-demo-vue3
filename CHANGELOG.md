@@ -12,6 +12,17 @@
 
 ## [Unreleased]
 
+## [0.9.3] - 2026-12-04
+
+### 变更
+
+- 升级 `@easemob-community/uikit-im` 至 `3.15.0-beta.3`、`@easemob-community/uikit-sdk-websdk5` 至 `1.8.0-beta.3`（传递依赖 `uikit-core` 升至 2.15.0-beta.3、`uikit-sdk-contract` 升至 1.7.0-beta.2，`easemob-websdk` 保持 5.2.1）；接入群会话只读终态、限制提示配置及可选单聊好友关系校验能力
+
+### 修复
+
+- 修复 Node 25+ 内置 Web Storage 全局遮蔽 happy-dom 注入导致的单测存储对象异常，确保不同 Node 版本使用一致的 happy-dom Storage 实现
+
+
 ## [0.9.2] - 2026-12-02
 
 ### 变更
