@@ -17,7 +17,7 @@ export default defineConfig({
     },
   },
   test: {
-    environment: 'happy-dom',
+    environment: './tests/happy-dom-environment.ts',
     include: ['tests/**/*.spec.ts'],
   },
 })
