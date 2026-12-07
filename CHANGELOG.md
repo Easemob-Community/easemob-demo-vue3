@@ -12,6 +12,13 @@
 
 ## [Unreleased]
 
+## [0.9.4] - 2026-12-07
+
+### 变更
+
+- 升级 `@easemob-community/uikit-im` 至 `3.15.0` 正式版、`@easemob-community/uikit-sdk-websdk5` 至 `1.8.0` 正式版（传递依赖 `uikit-core` 升至 `2.15.0`、`uikit-sdk-contract` 升至 `1.7.0`，`easemob-websdk` 保持 `5.2.1`）
+
+
 ## [0.9.3] - 2026-12-04
 
 ### 变更
