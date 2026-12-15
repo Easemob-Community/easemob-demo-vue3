@@ -19,8 +19,8 @@
     "release": "node scripts/release.mjs"
   },
   "dependencies": {
-    "@easemob-community/uikit-im": "3.17.0",
-    "@easemob-community/uikit-sdk-websdk5": "1.8.0",
+    "@easemob-community/uikit-im": "3.18.0",
+    "@easemob-community/uikit-sdk-websdk5": "1.8.1",
     "@vueuse/core": "^14.4.0",
     "axios": "^1.19.0",
     "dayjs": "^1.11.23",

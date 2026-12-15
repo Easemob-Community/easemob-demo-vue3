@@ -9,11 +9,11 @@ importers:
   .:
     dependencies:
       '@easemob-community/uikit-im':
-        specifier: 3.17.0
-        version: 3.17.0(@easemob-community/uikit-sdk-websdk5@1.8.0(pinia@4.0.3(@vue/devtools-api@8.2.1)(typescript@5.9.3)(vue@3.5.41(typescript@5.9.3)))(vue@3.5.41(typescript@5.9.3)))(@floating-ui/dom@1.8.0)(@tiptap/core@3.31.4(@tiptap/pm@3.31.4))(@tiptap/pm@3.31.4)(pinia@4.0.3(@vue/devtools-api@8.2.1)(typescript@5.9.3)(vue@3.5.41(typescript@5.9.3)))(vue@3.5.41(typescript@5.9.3))
+        specifier: 3.18.0
+        version: 3.18.0(@easemob-community/uikit-sdk-websdk5@1.8.1(pinia@4.0.3(@vue/devtools-api@8.2.1)(typescript@5.9.3)(vue@3.5.41(typescript@5.9.3)))(vue@3.5.41(typescript@5.9.3)))(@floating-ui/dom@1.8.0)(@tiptap/core@3.31.4(@tiptap/pm@3.31.4))(@tiptap/pm@3.31.4)(pinia@4.0.3(@vue/devtools-api@8.2.1)(typescript@5.9.3)(vue@3.5.41(typescript@5.9.3)))(vue@3.5.41(typescript@5.9.3))
       '@easemob-community/uikit-sdk-websdk5':
-        specifier: 1.8.0
-        version: 1.8.0(pinia@4.0.3(@vue/devtools-api@8.2.1)(typescript@5.9.3)(vue@3.5.41(typescript@5.9.3)))(vue@3.5.41(typescript@5.9.3))
+        specifier: 1.8.1
+        version: 1.8.1(pinia@4.0.3(@vue/devtools-api@8.2.1)(typescript@5.9.3)(vue@3.5.41(typescript@5.9.3)))(vue@3.5.41(typescript@5.9.3))
       '@vueuse/core':
         specifier: ^14.4.0
         version: 14.4.0(vue@3.5.41(typescript@5.9.3))
@@ -140,21 +140,21 @@ packages:
     resolution: {integrity: sha512-eY+Yn3dCqTGmyiq2QRU66lA5FL8lqqqvecHt0fF3uHONIa7ToYsaCiWV8lOKqAs0Rb2SjixiKFROngnulPtt2g==}
     engines: {node: ^22.18.0 || >=24.11.0}
 
-  '@easemob-community/uikit-core@2.15.0':
-    resolution: {integrity: sha512-pX0KBaufKqI+wX9PaXWCSMn9iHPX8AzzCKXaFlLvR2kgmgNsOv8NBfm1MS16W2jMH4IiUXOZ7gr3F2eEnZG1mA==}
+  '@easemob-community/uikit-core@2.16.0':
+    resolution: {integrity: sha512-MHQ9sdd4rWoe0dCBLCrHkTjpkxQdQF+q2gRYeRraUTSedCwVo8/sIvueDGt3vNqLzfnyNFbLilPdAorsb8CUDg==}
     peerDependencies:
-      '@easemob-community/uikit-sdk-websdk5': 1.8.0
+      '@easemob-community/uikit-sdk-websdk5': 1.8.1
       pinia: ^2.1.0 || ^4.0.0
       vue: ^3.3.0
     peerDependenciesMeta:
       '@easemob-community/uikit-sdk-websdk5':
         optional: true
 
-  '@easemob-community/uikit-im@3.17.0':
-    resolution: {integrity: sha512-v7r9KKkNH2wur+oB4Dxj0+wUVBo8wwtm/At0BTWHdAHY2WCOT/e9/EoS+iW6CrA7gwJ7MgUmZJERkx1fJXyx3A==}
+  '@easemob-community/uikit-im@3.18.0':
+    resolution: {integrity: sha512-egk1fzcnSHryiMCfNija0E/wvKVTM7dNOpUujXQcfWInyBwJT6w4Z9+YwxfbGePyUYx3Y4ZMiUy8W4tk9zptVw==}
     peerDependencies:
-      '@easemob-community/uikit-sdk-webim4': ^1.6.0
-      '@easemob-community/uikit-sdk-websdk5': ^1.8.0
+      '@easemob-community/uikit-sdk-webim4': ^1.6.1
+      '@easemob-community/uikit-sdk-websdk5': ^1.8.1
       pinia: ^2.1.0 || ^4.0.0
       vue: ^3.3.0
     peerDependenciesMeta:
@@ -166,8 +166,8 @@ packages:
   '@easemob-community/uikit-sdk-contract@1.7.0':
     resolution: {integrity: sha512-ncSo5xrcypvupW4JisOVEfgbMELBivBzVyOqYrTqYZP+fEduGvHrqLHzGp4j70aQ5JLDU1yoCmdOqz7Ep8X/zw==}
 
-  '@easemob-community/uikit-sdk-websdk5@1.8.0':
-    resolution: {integrity: sha512-TjjrkXNFVBdRtZO68F3SVtMK4VUGRVgnJMV/akj4m1G4sjZyOQphxfbeeq0lwLb2UcG7Gh8kE53F9K+JQgjeDg==}
+  '@easemob-community/uikit-sdk-websdk5@1.8.1':
+    resolution: {integrity: sha512-x5hDJxZx0xNV9u5jSdcbNl4D4VuRdcRZw8dIQVBDcQHhViI+QbgxXh8rccjLUtJ9sD4lBOqgm9ZO2dYiqlMuQg==}
     peerDependencies:
       pinia: ^2.1.0 || ^4.0.0
       vue: ^3.3.0
@@ -1851,18 +1851,18 @@ snapshots:
       '@babel/helper-string-parser': 8.0.0
       '@babel/helper-validator-identifier': 8.0.4
 
-  '@easemob-community/uikit-core@2.15.0(@easemob-community/uikit-sdk-websdk5@1.8.0(pinia@4.0.3(@vue/devtools-api@8.2.1)(typescript@5.9.3)(vue@3.5.41(typescript@5.9.3)))(vue@3.5.41(typescript@5.9.3)))(pinia@4.0.3(@vue/devtools-api@8.2.1)(typescript@5.9.3)(vue@3.5.41(typescript@5.9.3)))(vue@3.5.41(typescript@5.9.3))':
+  '@easemob-community/uikit-core@2.16.0(@easemob-community/uikit-sdk-websdk5@1.8.1(pinia@4.0.3(@vue/devtools-api@8.2.1)(typescript@5.9.3)(vue@3.5.41(typescript@5.9.3)))(vue@3.5.41(typescript@5.9.3)))(pinia@4.0.3(@vue/devtools-api@8.2.1)(typescript@5.9.3)(vue@3.5.41(typescript@5.9.3)))(vue@3.5.41(typescript@5.9.3))':
     dependencies:
       '@easemob-community/uikit-sdk-contract': 1.7.0
       '@vueuse/core': 14.4.0(vue@3.5.41(typescript@5.9.3))
       pinia: 4.0.3(@vue/devtools-api@8.2.1)(typescript@5.9.3)(vue@3.5.41(typescript@5.9.3))
       vue: 3.5.41(typescript@5.9.3)
     optionalDependencies:
-      '@easemob-community/uikit-sdk-websdk5': 1.8.0(pinia@4.0.3(@vue/devtools-api@8.2.1)(typescript@5.9.3)(vue@3.5.41(typescript@5.9.3)))(vue@3.5.41(typescript@5.9.3))
+      '@easemob-community/uikit-sdk-websdk5': 1.8.1(pinia@4.0.3(@vue/devtools-api@8.2.1)(typescript@5.9.3)(vue@3.5.41(typescript@5.9.3)))(vue@3.5.41(typescript@5.9.3))
 
-  '@easemob-community/uikit-im@3.17.0(@easemob-community/uikit-sdk-websdk5@1.8.0(pinia@4.0.3(@vue/devtools-api@8.2.1)(typescript@5.9.3)(vue@3.5.41(typescript@5.9.3)))(vue@3.5.41(typescript@5.9.3)))(@floating-ui/dom@1.8.0)(@tiptap/core@3.31.4(@tiptap/pm@3.31.4))(@tiptap/pm@3.31.4)(pinia@4.0.3(@vue/devtools-api@8.2.1)(typescript@5.9.3)(vue@3.5.41(typescript@5.9.3)))(vue@3.5.41(typescript@5.9.3))':
+  '@easemob-community/uikit-im@3.18.0(@easemob-community/uikit-sdk-websdk5@1.8.1(pinia@4.0.3(@vue/devtools-api@8.2.1)(typescript@5.9.3)(vue@3.5.41(typescript@5.9.3)))(vue@3.5.41(typescript@5.9.3)))(@floating-ui/dom@1.8.0)(@tiptap/core@3.31.4(@tiptap/pm@3.31.4))(@tiptap/pm@3.31.4)(pinia@4.0.3(@vue/devtools-api@8.2.1)(typescript@5.9.3)(vue@3.5.41(typescript@5.9.3)))(vue@3.5.41(typescript@5.9.3))':
     dependencies:
-      '@easemob-community/uikit-core': 2.15.0(@easemob-community/uikit-sdk-websdk5@1.8.0(pinia@4.0.3(@vue/devtools-api@8.2.1)(typescript@5.9.3)(vue@3.5.41(typescript@5.9.3)))(vue@3.5.41(typescript@5.9.3)))(pinia@4.0.3(@vue/devtools-api@8.2.1)(typescript@5.9.3)(vue@3.5.41(typescript@5.9.3)))(vue@3.5.41(typescript@5.9.3))
+      '@easemob-community/uikit-core': 2.16.0(@easemob-community/uikit-sdk-websdk5@1.8.1(pinia@4.0.3(@vue/devtools-api@8.2.1)(typescript@5.9.3)(vue@3.5.41(typescript@5.9.3)))(vue@3.5.41(typescript@5.9.3)))(pinia@4.0.3(@vue/devtools-api@8.2.1)(typescript@5.9.3)(vue@3.5.41(typescript@5.9.3)))(vue@3.5.41(typescript@5.9.3))
       '@easemob-community/uikit-sdk-contract': 1.7.0
       '@tiptap/extension-image': 3.31.4(@tiptap/core@3.31.4(@tiptap/pm@3.31.4))
       '@tiptap/starter-kit': 3.31.4
@@ -1871,7 +1871,7 @@ snapshots:
       pinia: 4.0.3(@vue/devtools-api@8.2.1)(typescript@5.9.3)(vue@3.5.41(typescript@5.9.3))
       vue: 3.5.41(typescript@5.9.3)
     optionalDependencies:
-      '@easemob-community/uikit-sdk-websdk5': 1.8.0(pinia@4.0.3(@vue/devtools-api@8.2.1)(typescript@5.9.3)(vue@3.5.41(typescript@5.9.3)))(vue@3.5.41(typescript@5.9.3))
+      '@easemob-community/uikit-sdk-websdk5': 1.8.1(pinia@4.0.3(@vue/devtools-api@8.2.1)(typescript@5.9.3)(vue@3.5.41(typescript@5.9.3)))(vue@3.5.41(typescript@5.9.3))
     transitivePeerDependencies:
       - '@floating-ui/dom'
       - '@tiptap/core'
@@ -1879,7 +1879,7 @@ snapshots:
 
   '@easemob-community/uikit-sdk-contract@1.7.0': {}
 
-  '@easemob-community/uikit-sdk-websdk5@1.8.0(pinia@4.0.3(@vue/devtools-api@8.2.1)(typescript@5.9.3)(vue@3.5.41(typescript@5.9.3)))(vue@3.5.41(typescript@5.9.3))':
+  '@easemob-community/uikit-sdk-websdk5@1.8.1(pinia@4.0.3(@vue/devtools-api@8.2.1)(typescript@5.9.3)(vue@3.5.41(typescript@5.9.3)))(vue@3.5.41(typescript@5.9.3))':
     dependencies:
       '@easemob-community/uikit-sdk-contract': 1.7.0
       easemob-websdk: 5.2.1
