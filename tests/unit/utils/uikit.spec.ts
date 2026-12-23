@@ -1,7 +1,9 @@
 import { describe, expect, it, vi } from 'vitest'
 
+import { WEBSDK5_MANAGERS } from '@easemob-community/uikit-sdk-websdk5'
+import { CallClientManager } from '@/utils/callClient'
 import { initUIKit } from '@/utils/uikit'
-import { resolveStickerLastMessageText } from '@/config/sticker'
+import { resolveDemoPreview } from '@/utils/callRecord'
 
 describe('initUIKit', () => {
   it('appKey 非空时注入 appKey 和统一消息摘要 resolver，不传固定服务地址', async () => {
@@ -12,7 +14,10 @@ describe('initUIKit', () => {
     expect(init).toHaveBeenCalledTimes(1)
     expect(init).toHaveBeenCalledWith({
       appKey: 'test-app-key',
-      adapterConfig: { lastMessageTextResolver: resolveStickerLastMessageText },
+      adapterConfig: {
+        managers: [...(WEBSDK5_MANAGERS ?? []), CallClientManager],
+        lastMessageTextResolver: resolveDemoPreview,
+      },
     })
   })
 
@@ -24,7 +29,10 @@ describe('initUIKit', () => {
 
     expect(init).toHaveBeenCalledWith({
       appId,
-      adapterConfig: { lastMessageTextResolver: resolveStickerLastMessageText },
+      adapterConfig: {
+        managers: [...(WEBSDK5_MANAGERS ?? []), CallClientManager],
+        lastMessageTextResolver: resolveDemoPreview,
+      },
     })
     expect(init.mock.calls[0][0]).not.toHaveProperty('appKey')
   })
@@ -41,7 +49,8 @@ describe('initUIKit', () => {
     expect(init).toHaveBeenCalledWith({
       appKey: 'custom#app',
       adapterConfig: {
-        lastMessageTextResolver: resolveStickerLastMessageText,
+        managers: [...(WEBSDK5_MANAGERS ?? []), CallClientManager],
+        lastMessageTextResolver: resolveDemoPreview,
         serviceConfig: { serverUrls },
       },
     })

@@ -13,6 +13,9 @@ import {
 import type { UiContactInvite } from '@easemob-community/uikit-im'
 import { useRoute } from 'vue-router'
 
+import CallHost from '@/components/chat/CallHost.vue'
+import { useCallRecords } from '@/composables/useCallRecords'
+import { provideCalls } from '@/composables/useCalls'
 import featurePromoArrowImg from '@/assets/feature-promo-arrow.svg'
 import featurePromoCharacterImg from '@/assets/feature-promo-character.png'
 import featurePromoCloseImg from '@/assets/feature-promo-close.svg'
@@ -43,6 +46,8 @@ const {
 } = useFeaturePromo()
 const { t } = useI18n()
 const route = useRoute()
+provideCalls()
+useCallRecords()
 const { currentUser } = useClient()
 const { avatarUrl, displayName } = useOwnUserInfo()
 const conversationStore = useConversationStore()
@@ -262,6 +267,8 @@ function handlePromoClick() {
         <span class="app-layout__tab-label">{{ tab.label }}</span>
       </router-link>
     </nav>
+
+    <CallHost />
 
     <!-- 新版本检测：轮询 index.html 指纹变化时全屏弹窗引导刷新 -->
     <CheckUpdates />

@@ -1,11 +1,9 @@
+import { WEBSDK5_MANAGERS } from '@easemob-community/uikit-sdk-websdk5'
 import type { useClient } from '@easemob-community/uikit-im'
 
-import {
-  isValidRestServerUrl,
-  isValidWebSocketUrl,
-  type SDKInitConfig,
-} from '@/config/dev'
-import { resolveStickerLastMessageText } from '@/config/sticker'
+import { isValidRestServerUrl, isValidWebSocketUrl, type SDKInitConfig } from '@/config/dev'
+import { CallClientManager } from '@/utils/callClient'
+import { resolveDemoPreview } from '@/utils/callRecord'
 
 type ClientInit = ReturnType<typeof useClient>['init']
 
@@ -30,7 +28,8 @@ export async function initUIKit(init: ClientInit, config: SDKInitConfig): Promis
   await init({
     ...(appId ? { appId } : { appKey }),
     adapterConfig: {
-      lastMessageTextResolver: resolveStickerLastMessageText,
+      managers: [...(WEBSDK5_MANAGERS ?? []), CallClientManager],
+      lastMessageTextResolver: resolveDemoPreview,
       ...(serverUrls ? { serviceConfig: { serverUrls } } : {}),
     },
   })
