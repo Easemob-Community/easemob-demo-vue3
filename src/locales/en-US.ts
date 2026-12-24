@@ -478,6 +478,11 @@ export default {
       clear: 'Clear',
       exportSuccess: 'Exported {count} log entries',
       clearSuccess: 'Local logs cleared',
+      exportCallKitLogs: 'Export CallKit Logs',
+      clearCallKitLogs: 'Clear CallKit Logs',
+      callkitExportSuccess: 'CallKit logs exported',
+      callkitEmpty: 'No CallKit logs to export',
+      callkitClearSuccess: 'CallKit logs cleared',
       notes: {
         levelScope:
           '① Log level is the collection scope: logs below the selected level are dropped immediately (not serialized or persisted).',

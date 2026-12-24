@@ -11,6 +11,7 @@
  */
 import { useI18n } from 'vue-i18n'
 import { clearPersistedLogs, exportPersistedLogs } from '@easemob-community/uikit-im'
+import { callKitLogs } from '@easemob-community/callkit-vue3-v5'
 
 import { useDemoSettings } from '@/composables/useDemoSettings'
 
@@ -35,6 +36,16 @@ const {
 async function onExportLogs() {
   const count = await exportPersistedLogs()
   logActionTip.value = t('features.logs.exportSuccess', { count })
+}
+
+async function onExportCallKitLogs() {
+  const ok = await callKitLogs.download()
+  logActionTip.value = t(ok ? 'features.logs.callkitExportSuccess' : 'features.logs.callkitEmpty')
+}
+
+async function onClearCallKitLogs() {
+  await callKitLogs.clear()
+  logActionTip.value = t('features.logs.callkitClearSuccess')
 }
 
 async function onClearLogs() {
@@ -130,6 +141,24 @@ async function onClearLogs() {
           class="settings-log-panel__outline-btn"
           @click="onClearLogs"
         >
+          {{ t('features.logs.clear') }}
+        </button>
+      </div>
+
+      <div class="settings-log-panel__action-row">
+        <span class="settings-log-panel__label">
+          {{ t('features.logs.exportCallKitLogs') }}
+        </span>
+        <button type="button" class="settings-log-panel__text-btn" @click="onExportCallKitLogs">
+          {{ t('features.logs.clickToDownload') }}
+        </button>
+      </div>
+
+      <div class="settings-log-panel__action-row">
+        <span class="settings-log-panel__label">
+          {{ t('features.logs.clearCallKitLogs') }}
+        </span>
+        <button type="button" class="settings-log-panel__outline-btn" @click="onClearCallKitLogs">
           {{ t('features.logs.clear') }}
         </button>
       </div>

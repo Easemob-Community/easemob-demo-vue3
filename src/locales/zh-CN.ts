@@ -456,6 +456,11 @@ export default {
       clear: '清空',
       exportSuccess: '已导出 {count} 条日志',
       clearSuccess: '已清空本地日志',
+      exportCallKitLogs: '导出 CallKit 日志',
+      clearCallKitLogs: '清空 CallKit 日志',
+      callkitExportSuccess: '已导出 CallKit 日志',
+      callkitEmpty: '暂无 CallKit 日志可导出',
+      callkitClearSuccess: '已清空 CallKit 日志',
       notes: {
         levelScope:
           '① 级别是「收集范围」：低于所选级别的日志直接丢弃（不序列化、不落库），调低级别后立即生效；',
