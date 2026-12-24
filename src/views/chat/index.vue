@@ -15,8 +15,9 @@ import {
 } from '@easemob-community/uikit-im'
 import type { ConversationTabKey, UiMessage } from '@easemob-community/uikit-im'
 
-import MarkdownStreamMessage from '@/components/ai/MarkdownStreamMessage.vue'
+import CallMessage from '@/components/chat/CallMessage.vue'
 import AntiFraudBanner from '@/components/chat/AntiFraudBanner.vue'
+import CallActions from '@/components/chat/CallActions.vue'
 import ChatWatermark from '@/components/chat/ChatWatermark.vue'
 import EmptyStateNotice from '@/components/common/EmptyStateNotice.vue'
 import AddContactModal from '@/components/contact/AddContactModal.vue'
@@ -26,6 +27,7 @@ import { useMobileTabbar } from '@/composables/useMobileTabbar'
 import { useMobileView } from '@/composables/useMobileView'
 import { useSidebarWidth } from '@/composables/useSidebarWidth'
 import { getMockAiReply, simulateStreamMessage } from '@/composables/useStreamDemo'
+import { isCallInvite } from '@/utils/callRecord'
 import { trackEvent } from '@/utils/analytics'
 import {
   DEMO_CHAT_CONFIG,
@@ -226,6 +228,7 @@ watch(
       !last ||
       !last.isSelf ||
       last.type !== 'text' ||
+      isCallInvite(last) ||
       last.recalled ||
       last.stream ||
       aiRepliedMessageIds.has(last.msgLocalId || last.msgServerId)
@@ -341,6 +344,7 @@ watch(
           <template #empty>
             <EmptyStateNotice />
           </template>
+          <template #header-extra><CallActions /></template>
           <template #watermark>
             <ChatWatermark :text="t('chat.watermark')" />
           </template>
@@ -352,7 +356,10 @@ watch(
             />
           </template>
           <template #message-text="{ message }">
-            <MarkdownStreamMessage :message="message as UiMessage" />
+            <CallMessage :message="message as UiMessage" />
+          </template>
+          <template #message-custom="{ message }">
+            <CallMessage :message="message as UiMessage" />
           </template>
         </EmChatContainer>
       </div>
@@ -403,6 +410,7 @@ watch(
         </div>
         <div class="chat-page__mobile-body">
           <EmChatContainer :config="chatConfig">
+            <template #header-extra><CallActions /></template>
             <template #watermark>
               <ChatWatermark :text="t('chat.watermark')" />
             </template>
@@ -414,7 +422,10 @@ watch(
               />
             </template>
             <template #message-text="{ message }">
-              <MarkdownStreamMessage :message="message as UiMessage" />
+              <CallMessage :message="message as UiMessage" />
+            </template>
+            <template #message-custom="{ message }">
+              <CallMessage :message="message as UiMessage" />
             </template>
           </EmChatContainer>
         </div>
@@ -430,6 +441,17 @@ watch(
   height: 100%;
   min-height: 0;
   background: var(--color-bg);
+
+  :deep(.message-list__item:has(.call-message-duplicate)) {
+    display: none;
+  }
+
+  /* header-extra 位于标题和副标题所在的纵向容器内，为右侧通话按钮留出空间。 */
+  :deep(.chat__header-main:has(.call-actions)) {
+    position: relative;
+    min-height: 38px;
+    padding-right: 76px;
+  }
 
   /* PC：容器间距对齐 UIKit demo（gap + padding 取 --demo-container-gap），次级色背景凸显容器卡片 */
   &--pc {
