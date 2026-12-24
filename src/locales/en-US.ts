@@ -45,7 +45,9 @@ export default {
     retry: 'Could not load members. Retry',
     empty: 'No members available to invite',
     noMatch: 'No matching members',
-    failed: 'Could not start the call. Check your connection and call permissions.',
+    failed: 'Could not start the call. Please try again later.',
+    failedWithCode: 'Could not start the call. Error code {code}',
+    tokenExpired: 'Call credentials expired. Please dial again.',
   },
   chat: {
     watermark: 'Easemob Demo · For reference only · Beware of scams!',

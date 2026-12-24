@@ -108,6 +108,17 @@ describe('聊天通话入口', () => {
     expect(groupCall).not.toHaveBeenCalled()
   })
 
+  it.each([
+    [new Error('RTC Token 已过期'), 'calls.tokenExpired'],
+    [{ code: 403 }, 'calls.failedWithCode'],
+    [{ code: '包含敏感内容的错误详情' }, 'calls.failed'],
+  ])('按拨号错误选择提示，不直接展示异常详情 %j', async (reason, key) => {
+    chat.value.type = 'singleChat'
+    call.mockRejectedValueOnce(reason)
+    await calls.start('audio')
+    expect(error).toHaveBeenCalledWith(key)
+  })
+
   it('断线时禁止拨号，拨号失败后恢复并提示', async () => {
     chat.value.type = 'singleChat'
     connected.value = false

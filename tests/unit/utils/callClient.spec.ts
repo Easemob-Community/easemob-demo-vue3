@@ -24,16 +24,32 @@ it('通过真实 WebSDK 管理器注册复用 UIKit 实例，仅在登录期间�
   expect(user.mock.contexts.at(-1)).toBe(client)
   // 在 IM 发送边界拦截，验证真实 CallKit 和 WebSDK 生成的定向群邀请，不访问网络。
   vi.spyOn(client, 'getClientResource').mockReturnValue('web')
-  vi.spyOn(client, 'getRTCTokenInfo').mockResolvedValue({
+  const credentials = {
     rtcToken: 'test',
     appId: 'test',
     rtcUid: 1,
     channelName: 'test',
-    expireAt: Date.now() + 30000,
-  })
+    expireAt: 86400,
+  }
+  const token = vi.spyOn(client, 'getRTCTokenInfo').mockResolvedValue(credentials)
   const send = vi.spyOn(wrapper.chatManager, 'sendMessage').mockRejectedValue(new Error('测试拦截'))
   const kit = createCallKitV5({ client: callClient.value! })
   try {
+    const before = Date.now()
+    const info = await callClient.value!.getRTCTokenInfo({ channelName: 'test' })
+    expect(info.expireAt).toBeGreaterThanOrEqual(before + 86400000)
+    expect(info.expireAt).toBeLessThanOrEqual(Date.now() + 86400000)
+    expect(credentials.expireAt).toBe(86400)
+    for (const expireAt of [0, Date.now() - 1000, Date.now() + 30000]) {
+      token.mockResolvedValueOnce({ ...credentials, expireAt })
+      expect((await callClient.value!.getRTCTokenInfo()).expireAt).toBe(expireAt)
+    }
+    token.mockResolvedValueOnce({ ...credentials, expireAt: Date.now() - 1000 })
+    const invite = () => kit.core.inviteCall({ calleeUserId: 'bob', callType: CALL_TYPE.AUDIO_1V1 })
+    await expect(invite()).rejects.toThrow('RTC Token 已过期')
+    expect(send).not.toHaveBeenCalled()
+    await expect(invite()).rejects.toThrow('测试拦截')
+    send.mockClear()
     await expect(
       kit.core.inviteGroupCall({
         groupId: '123456',

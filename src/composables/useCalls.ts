@@ -132,8 +132,18 @@ export const [provideCalls, useCalls] = createInjectionState(() => {
       } else if (chat.type === 'singleChat' && chat.id !== currentUser.value) {
         await kit.call({ targetUser: chat.id, type: media })
       }
-    } catch {
-      toast.error(t('calls.failed'))
+    } catch (err) {
+      const code = err && typeof err === 'object' && 'code' in err ? err.code : undefined
+      if (err instanceof Error && err.message === 'RTC Token 已过期') {
+        toast.error(t('calls.tokenExpired'))
+      } else if (
+        typeof code === 'number' ||
+        (typeof code === 'string' && /^[-A-Z0-9_]{1,40}$/.test(code))
+      ) {
+        toast.error(t('calls.failedWithCode', { code }))
+      } else {
+        toast.error(t('calls.failed'))
+      }
     } finally {
       dialing.value = false
     }

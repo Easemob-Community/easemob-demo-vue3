@@ -45,7 +45,9 @@ export default {
     retry: '加载失败，点击重试',
     empty: '暂无可邀请的群成员',
     noMatch: '未找到匹配的成员',
-    failed: '发起通话失败，请检查网络和通话权限后重试',
+    failed: '发起通话失败，请稍后重试',
+    failedWithCode: '发起通话失败，错误码 {code}',
+    tokenExpired: '通话凭证已过期，请重新拨号',
   },
   chat: {
     watermark: '环信Demo 仅供参考，谨防诈骗！',
