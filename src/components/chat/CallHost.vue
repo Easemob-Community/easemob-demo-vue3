@@ -2,6 +2,7 @@
 import { computed, ref, watch } from 'vue'
 import { EmAvatar, EmModal } from '@easemob-community/uikit-im'
 import {
+  callKitLogs,
   EasemobChatCallKitProvider,
   EasemobChatSingleCall,
   EasemobChatGroupCall,
@@ -12,6 +13,10 @@ import { useCalls } from '@/composables/useCalls'
 import { callClient } from '@/utils/callClient'
 
 defineOptions({ name: 'CallHost' })
+
+// 在 Provider 挂载前开启本地诊断日志，保留初始化阶段的记录。
+callKitLogs.setEnabled(true)
+
 const { picker, members, loading, failed, retry, dialing, disabled, start, close } = useCalls()!
 const query = ref('')
 const selection = ref<string[]>([])

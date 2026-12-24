@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@easemob-community/callkit-vue3-v5':
-        specifier: 0.1.0
-        version: 0.1.0(agora-rtc-sdk-ng@4.24.10)(easemob-websdk@5.2.1)(vue@3.5.41(typescript@5.9.3))
+        specifier: 0.3.0
+        version: 0.3.0(agora-rtc-sdk-ng@4.24.10)(easemob-websdk@5.2.1)(vue@3.5.41(typescript@5.9.3))
       '@easemob-community/uikit-im':
         specifier: 3.18.0
         version: 3.18.0(@easemob-community/uikit-sdk-websdk5@1.8.1(pinia@4.0.3(@vue/devtools-api@8.2.1)(typescript@5.9.3)(vue@3.5.41(typescript@5.9.3)))(vue@3.5.41(typescript@5.9.3)))(@floating-ui/dom@1.8.0)(@tiptap/core@3.31.4(@tiptap/pm@3.31.4))(@tiptap/pm@3.31.4)(pinia@4.0.3(@vue/devtools-api@8.2.1)(typescript@5.9.3)(vue@3.5.41(typescript@5.9.3)))(vue@3.5.41(typescript@5.9.3))
@@ -161,13 +161,14 @@ packages:
   '@bufbuild/protobuf@2.10.1':
     resolution: {integrity: sha512-ckS3+vyJb5qGpEYv/s1OebUHDi/xSNtfgw1wqKZo7MR9F2z+qXr0q5XagafAG/9O0QPVIUfST0smluYSTpYFkg==}
 
-  '@easemob-community/callkit-core-v5@0.1.0':
-    resolution: {integrity: sha512-VgTbi5U4JG2I1BElB0QvuSkKxcOQXyZlSmM/CPvyNXqKoyotxadk/yi6mN9MjQg/FpavZ/v9/pkRgH1WQ4BYfw==}
+  '@easemob-community/callkit-core-v5@0.2.0':
+    resolution: {integrity: sha512-2aHN/BgeYnsMXIkb5oxb3F+4tPCMAN43sSoe3/pdt5uHzzupD96A8uCGBWvY/z8GqLGBA0NxeXT1B4rdeXxE6Q==}
     peerDependencies:
       easemob-websdk: '>=5.0.0 <6.0.0'
 
-  '@easemob-community/callkit-vue3-v5@0.1.0':
-    resolution: {integrity: sha512-lpmBB9Ga2a6IIBxBTxI8h6FhkUTQVanfJSktPMwEoQMquoJQPm2G0iXzHp6P8H0FCVMrSo21FSVpAMW13mitWA==}
+  '@easemob-community/callkit-vue3-v5@0.3.0':
+    resolution: {integrity: sha512-6Ops4vK+qbz95LG4kBRoq9/lkVGGh5UvhCnsU5SHtFDfT+5KXOUSj846QOJzGWf8dJHJGV3KMF4DKsjLz61eLg==}
+    hasBin: true
     peerDependencies:
       agora-rtc-sdk-ng: ^4.14.0
       easemob-websdk: '>=5.0.0 <6.0.0'
@@ -1984,13 +1985,13 @@ snapshots:
 
   '@bufbuild/protobuf@2.10.1': {}
 
-  '@easemob-community/callkit-core-v5@0.1.0(easemob-websdk@5.2.1)':
+  '@easemob-community/callkit-core-v5@0.2.0(easemob-websdk@5.2.1)':
     dependencies:
       easemob-websdk: 5.2.1
 
-  '@easemob-community/callkit-vue3-v5@0.1.0(agora-rtc-sdk-ng@4.24.10)(easemob-websdk@5.2.1)(vue@3.5.41(typescript@5.9.3))':
+  '@easemob-community/callkit-vue3-v5@0.3.0(agora-rtc-sdk-ng@4.24.10)(easemob-websdk@5.2.1)(vue@3.5.41(typescript@5.9.3))':
     dependencies:
-      '@easemob-community/callkit-core-v5': 0.1.0(easemob-websdk@5.2.1)
+      '@easemob-community/callkit-core-v5': 0.2.0(easemob-websdk@5.2.1)
       easemob-websdk: 5.2.1
       vue: 3.5.41(typescript@5.9.3)
     optionalDependencies:
